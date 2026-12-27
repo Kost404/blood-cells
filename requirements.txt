@@ -1,0 +1,8 @@
+# Для локального API. На машине без GPU удобнее сначала установить CPU-сборку torch.
+torch==2.5.1
+numpy==2.4.0
+pillow==12.1.0
+opencv-python-headless==4.13.0.90
+fastapi==0.115.6
+uvicorn==0.34.0
+

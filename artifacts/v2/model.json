@@ -1,0 +1,167 @@
+{
+  "version": "v2",
+  "model": "DINOv2-S + CNN",
+  "arch": "dinov2",
+  "config": "K+P+R MLP no flips",
+  "cnn_weight": 0.75,
+  "classes": [
+    "EOSINOPHIL",
+    "LYMPHOCYTE",
+    "MONOCYTE",
+    "NEUTROPHIL"
+  ],
+  "names": [
+    "Эозинофил",
+    "Лимфоцит",
+    "Моноцит",
+    "Нейтрофил"
+  ],
+  "folds": 5,
+  "view": "norm",
+  "size": 168,
+  "temperature": 0.7724284033368766,
+  "tta": false,
+  "n_train": 276,
+  "n_test": 69,
+  "samples": [
+    {
+      "id": 0,
+      "source": 17,
+      "label": "EOSINOPHIL",
+      "expected": [
+        0.9996751546859741,
+        6.048691830073949e-06,
+        4.190489562461153e-06,
+        0.0003146614762954414
+      ]
+    },
+    {
+      "id": 1,
+      "source": 99,
+      "label": "LYMPHOCYTE",
+      "expected": [
+        0.00023919470550026745,
+        0.9991976618766785,
+        0.0005274422583170235,
+        3.574595393729396e-05
+      ]
+    },
+    {
+      "id": 2,
+      "source": 83,
+      "label": "MONOCYTE",
+      "expected": [
+        0.0041703879833221436,
+        0.8879536390304565,
+        0.10544709861278534,
+        0.002428847597911954
+      ]
+    },
+    {
+      "id": 3,
+      "source": 16,
+      "label": "NEUTROPHIL",
+      "expected": [
+        0.26380273699760437,
+        8.005182462511584e-05,
+        0.0010522076627239585,
+        0.7350650429725647
+      ]
+    }
+  ],
+  "sha256": "a22e1aa1560063c41e66942a325e1311008560234292feee960274ba027af1ac",
+  "preprocess_sha256": "a286147ec782f3e431e4442f94ffd16c376691a6a98b526ae161b3f8ece85c83",
+  "metrics": {
+    "accuracy": 0.8985507246376812,
+    "macro_f1": 0.8438644688644688,
+    "mono_f1": 0.6666666666666666,
+    "mono_precision": 1.0,
+    "mono_recall": 0.5,
+    "mono_tp": 2,
+    "mono_fp": 0,
+    "mono_n": 4
+  },
+  "cpu_ms": 68.15410000126576,
+  "validation_score": 0.9294112938739955,
+  "eval_gap": 1.2516975402832031e-06,
+  "comparison": [
+    {
+      "source": "Kaggle",
+      "model": "v1",
+      "n": 69,
+      "accuracy": 0.8985507246376812,
+      "macro_f1": 0.8070728291316527,
+      "mono_f1": 0.5714285714285714,
+      "mono_precision": 0.6666666666666666,
+      "mono_recall": 0.5,
+      "mono_tp": 2,
+      "mono_fp": 1,
+      "mono_n": 4
+    },
+    {
+      "source": "Kaggle",
+      "model": "v2",
+      "n": 69,
+      "accuracy": 0.8985507246376812,
+      "macro_f1": 0.8438644688644688,
+      "mono_f1": 0.6666666666666666,
+      "mono_precision": 1.0,
+      "mono_recall": 0.5,
+      "mono_tp": 2,
+      "mono_fp": 0,
+      "mono_n": 4
+    },
+    {
+      "source": "PBC",
+      "model": "v1",
+      "n": 1814,
+      "accuracy": 0.4669239250275634,
+      "macro_f1": 0.33185784303213556,
+      "mono_f1": 0.0,
+      "mono_precision": 0.0,
+      "mono_recall": 0.0,
+      "mono_tp": 0,
+      "mono_fp": 0,
+      "mono_n": 284
+    },
+    {
+      "source": "PBC",
+      "model": "v2",
+      "n": 1814,
+      "accuracy": 0.9768467475192943,
+      "macro_f1": 0.9708794541996262,
+      "mono_f1": 0.9560632688927944,
+      "mono_precision": 0.9543859649122807,
+      "mono_recall": 0.9577464788732394,
+      "mono_tp": 272,
+      "mono_fp": 13,
+      "mono_n": 284
+    },
+    {
+      "source": "Raabin",
+      "model": "v1",
+      "n": 4250,
+      "accuracy": 0.07623529411764705,
+      "macro_f1": 0.035613127306338296,
+      "mono_f1": 0.0,
+      "mono_precision": 0.0,
+      "mono_recall": 0.0,
+      "mono_tp": 0,
+      "mono_fp": 0,
+      "mono_n": 234
+    },
+    {
+      "source": "Raabin",
+      "model": "v2",
+      "n": 4250,
+      "accuracy": 0.9009411764705882,
+      "macro_f1": 0.839824383267406,
+      "mono_f1": 0.8205128205128205,
+      "mono_precision": 0.7619047619047619,
+      "mono_recall": 0.8888888888888888,
+      "mono_tp": 208,
+      "mono_fp": 65,
+      "mono_n": 234
+    }
+  ]
+}

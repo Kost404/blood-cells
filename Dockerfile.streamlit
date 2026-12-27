@@ -1,0 +1,21 @@
+FROM python:3.11-slim-bookworm
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 \
+    CELL_THREADS=2 HOME=/tmp MPLCONFIGDIR=/tmp/matplotlib
+WORKDIR /opt/cellscope
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/* && useradd --no-create-home --uid 10001 cellscope
+COPY requirements.txt requirements-demo.txt ./
+RUN python -m pip install --retries 5 --timeout 120 torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu \
+    && python -m pip install --retries 5 --timeout 120 -r requirements-demo.txt
+RUN apt-get update && apt-get install -y --no-install-recommends libxcb1 \
+    && rm -rf /var/lib/apt/lists/*
+COPY .streamlit ./.streamlit
+COPY service ./service
+COPY artifacts ./artifacts
+COPY streamlit_app.py run_demo.py ./
+USER cellscope
+RUN python -c "from service.streamlit_runtime import runtime; print(runtime()[1].result['label'])"
+EXPOSE 8501
+HEALTHCHECK --interval=10s --timeout=4s --start-period=60s --retries=5 \
+  CMD python -c "import urllib.request; assert urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health',timeout=3).read().strip()==b'ok'"
+CMD ["python","run_demo.py","--server.headless=true","--server.address=0.0.0.0","--server.port=8501","--server.fileWatcherType=none","--browser.gatherUsageStats=false"]

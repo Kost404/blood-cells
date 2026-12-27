@@ -1,0 +1,17 @@
+services:
+  cellscope:
+    image: kost404/cellscope-streamlit:1.0
+    build:
+      context: .
+      dockerfile: Dockerfile.streamlit
+    ports:
+      - "127.0.0.1:${CELLSCOPE_PORT:-8502}:8501"
+    read_only: true
+    init: true
+    tmpfs:
+      - /tmp:size=192m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: "no"
